@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภารกิจพิชิต O-NET ภาษาไทย ป.6</title>
+<meta name="claude:search" content="เกมจำลองสอบ O-NET ภาษาไทย ป.6 ข้อสอบจริง 10 ปี 2558–2567 แบบแผนที่ภารกิจ นักเรียนกรอกชื่อ เลือกด่าน ทำข้อสอบจับเวลาแบบ e-Exam ดูคะแนน เฉลยวิธีคิด วิเคราะห์จุดอ่อนรายหัวข้อ และรายงานผลรายบุคคล">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700;800&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+/* VOICE playful block-game for ป.6 / IDEA island map of 10 stages / PICTURE map + exam card / COLOUR navy grid, yellow, green, pink / TYPE Kanit + Sarabun */
+:root{--bg:#151A33;--pn:#232A4D;--ln:#0B0F22;--y:#FFCD1F;--g:#2BD46A;--p:#FF5FA2;--b:#3B82F6;--o:#FF8A3D;--t:#C9D0F5;--paper:#FBF8F0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:linear-gradient(#1C2244 2px,transparent 2px),linear-gradient(90deg,#1C2244 2px,transparent 2px);background-size:48px 48px;color:#fff;font:16px/1.55 Kanit,Tahoma,sans-serif;overflow-x:clip;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 16px 40px}
+.box{background:var(--pn);border:3px solid var(--ln);border-radius:18px;box-shadow:0 6px 0 var(--ln);padding:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border:3px solid var(--ln);border-radius:14px;box-shadow:0 5px 0 var(--ln);font-weight:800;font-size:17px;cursor:pointer;color:#06210F;background:var(--g);text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ln)}
+.btn.y{background:var(--y);color:#1A1300}.btn.b{background:var(--b);color:#fff}.btn.k{background:var(--pn);color:#fff}.btn.r{background:#FF4D4D;color:#fff}.btn.p{background:var(--p);color:#2A0016}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.opt:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.15}h1{font-size:clamp(30px,5vw,46px);font-weight:800;text-shadow:0 4px 0 var(--ln)}h2{font-size:22px;font-weight:800}
+.muted{color:#AEB6E3;font-size:14px}.credit{text-align:right;color:var(--y);font-weight:700;font-size:14px;margin-top:18px}
+.chip{display:inline-block;border:2px solid var(--ln);border-radius:8px;padding:0 8px;font-size:13px;font-weight:800}
+input,select{height:48px;width:100%;background:var(--bg);color:#fff;border:3px solid var(--ln);border-radius:12px;padding:0 12px;font-size:16px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:500}
+.grid{display:grid;gap:14px}
+.hide{display:none!important}
+</style></head><body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.pill{display:flex;align-items:center;gap:6px;background:var(--pn);border:3px solid var(--ln);border-radius:14px;box-shadow:0 4px 0 var(--ln);padding:4px 12px;font-weight:800}
+.bar{height:12px;background:var(--bg);border:2px solid var(--ln);border-radius:6px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--g)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.nav .btn{min-height:42px;font-size:15px;padding:0 14px}
+</style>
+<div class="wrap">
+<header id="hud" class="top hide"></header>
+<nav id="nav" class="nav hide">
+<button class="btn" data-go="map">แผนที่</button><button class="btn k" data-go="weak">จุดอ่อนของฉัน</button><button class="btn k" data-go="report">รายงานผลรายบุคคล</button><button class="btn k" data-go="login">เปลี่ยนผู้เล่น</button>
+</nav>
+
+<style>
+.login{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px;align-items:center;min-height:80vh}
+.av{width:120px;height:150px}
+</style>
+<section id="v-login" class="login hide">
+<div class="grid">
+<p class="chip" style="background:var(--y);color:#1A1300;justify-self:start;font-size:15px">ภาษาไทย ป.6 · ข้อสอบจริง 10 ปี</p>
+<h1>ภารกิจพิชิต<br><span style="color:var(--g)">O-NET</span></h1>
+<p style="margin:0;color:var(--t);font-size:18px">ผ่าน 10 ด่านจากข้อสอบ O-NET ปีการศึกษา 2558–2567 จับเวลาเหมือนห้องสอบ เก็บดาว เก็บ XP แล้วดูเฉลยวิธีคิดหลังส่งคำตอบ</p>
+<div id="avatarBig"></div>
+</div>
+<form id="fLogin" class="box grid" autocomplete="off">
+<h2>ลงชื่อเข้าเล่น</h2>
+<p class="muted" style="margin:0">ใช้ชื่อนี้ทำรายงานผลรายบุคคล กรอกให้ตรงกับชื่อจริงนะ</p>
+<label>ชื่อ–นามสกุล<input id="iName" required placeholder="เช่น ด.ญ.ใจดี มีสุข"></label>
+<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<label>ชั้น<select id="iCls"><option>ป.6</option><option>ป.5</option><option>ม.1</option></select></label>
+<label>ห้อง<input id="iRoom" inputmode="numeric" placeholder="1"></label>
+<label>เลขที่<input id="iNo" inputmode="numeric" required placeholder="12"></label>
+</div>
+<label>สีชุดอวตาร<div id="colors" style="display:flex;gap:8px;flex-wrap:wrap"></div></label>
+<button class="btn" style="min-height:58px;font-size:22px">เล่นเลย!</button>
+<p class="muted" style="margin:0">ความคืบหน้าเก็บไว้ในเครื่องนี้ ถ้าใช้เครื่องร่วมกัน ให้กด "เปลี่ยนผู้เล่น" แล้วลงชื่อของตัวเอง</p>
+</form>
+</section>
+
+<style>
+.stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:22px 12px;background:#2E7BD6;background-image:radial-gradient(#3A8BE6 2px,transparent 2px);background-size:22px 22px;border:4px solid var(--ln);border-radius:24px;box-shadow:0 8px 0 var(--ln);padding:clamp(12px,3vw,22px)}
+.st{display:flex;flex-direction:column;gap:6px;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left}
+.st .roof{height:16px;border:3px solid var(--ln);border-bottom:0;border-radius:12px 12px 0 0}
+.st .bd{background:#F3D9A0;color:#1A1300;border:3px solid var(--ln);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 7px 0 var(--ln);padding:8px 10px;min-height:96px}
+.st:nth-child(even){margin-top:22px}.st:hover .bd{background:#FFE6B0}
+.stars{color:var(--y);text-shadow:0 2px 0 var(--ln);font-size:20px;text-align:center;letter-spacing:1px}
+</style>
+<section id="v-map" class="hide">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px"><h1>เกาะภาษาไทย · 10 ด่าน</h1><div id="resume"></div></div>
+<div id="stages" class="stages"></div>
+<p class="muted">เล่นด่านไหนก่อนก็ได้ · 1 ดาว 50% · 2 ดาว 70% · 3 ดาว 85% ขึ้นไป · ปีการศึกษา 2566 ข้อ 10 สทศ. ให้คะแนนทุกคน ระบบให้คะแนนอัตโนมัติ</p>
+</section>
+
+<section id="v-brief" class="hide"></section>
+
+<style>
+.exam{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.qcard{flex:999 1 520px;background:var(--paper);color:#1B1F3B;border:4px solid var(--ln);border-radius:20px;box-shadow:0 8px 0 var(--ln);padding:18px;font-family:Sarabun,Tahoma,sans-serif;font-size:18px}
+.pass{background:#EEF0FA;border:2px solid #CDD2E6;border-radius:14px;padding:12px 16px;line-height:1.7;margin-bottom:12px;font-size:17px;overflow-x:auto}
+.pass .pt{font-weight:700;color:#2E2A8C;margin:0 0 4px}.pass p{margin:4px 0}.pass .ind{text-indent:2em}
+.pass table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}.pass th,.pass td{border:1px solid #B9C1DD;padding:4px 8px;vertical-align:top;text-align:left}.pass th{background:#DDE2F5}.pass caption{font-weight:700;padding:4px}
+.pass .poem{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;column-gap:36px}.pass .poem.one{grid-template-columns:auto}.pass .poem p{margin:0}
+.pass .ad,.pass .letter{background:#fff;border:2px dashed #B9C3D6;border-radius:10px;padding:10px 14px}.pass .sign{text-align:right}.pass .src{text-align:right;font-size:14px;color:#5B6178}
+.pass img{display:block;max-width:100%;max-height:420px;margin:6px auto;border-radius:8px}
+.hb{display:grid;grid-template-columns:minmax(70px,auto) minmax(0,1fr) 34px;gap:6px;align-items:center;font-size:14px}.hb i{display:block;height:16px;background:#3B82F6;border-radius:4px}
+.stem{font-size:20px;font-weight:700;line-height:1.5;margin:4px 0 12px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:54px;padding:8px 14px;margin-bottom:10px;border-radius:14px;background:#fff;border:3px solid #CDD2E6;cursor:pointer;color:#1B1F3B;font:inherit;font-size:18px}
+.opt .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#EEF0FA;color:#2E2A8C;border:2px solid #2E2A8C}
+.opt.on{background:#DCE8FF;border-color:#2E2A8C;box-shadow:0 4px 0 #2E2A8C}.opt.on .n{background:#2E2A8C;color:#fff}
+.opt.ok{background:#DDF7E8;border-color:#0F9D58}.opt.ok .n{background:#0F9D58;color:#fff;border-color:#0F9D58}
+.opt.bad{background:#FFE3EE;border-color:#C2185B}.opt.bad .n{background:#C2185B;color:#fff;border-color:#C2185B}
+.side{flex:1 1 260px;display:grid;gap:14px}
+.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.cell{height:40px;border-radius:9px;border:2px solid #4A5285;background:var(--bg);color:var(--t);font-weight:800;cursor:pointer}
+.cell.a{background:var(--g);color:var(--ln);border-color:var(--ln)}.cell.f{background:var(--o);color:var(--ln);border-color:var(--ln)}.cell.c{background:var(--y);color:var(--ln);border-color:var(--ln);box-shadow:0 0 0 3px #fff}
+.exhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.exp{background:#EEF0FA;border:3px solid #2E2A8C;border-radius:14px;padding:12px 16px;margin-top:4px}.exp ol{margin:6px 0 0;padding-left:22px}.exp li{margin:4px 0}
+.tip{background:#FFF4DC;border:3px solid #E3A01A;border-radius:14px;padding:10px 14px;margin-top:10px}
+</style>
+<section id="v-exam" class="hide"></section>
+<section id="v-result" class="hide"></section>
+<section id="v-review" class="hide"></section>
+<section id="v-weak" class="hide"></section>
+<section id="v-report" class="hide"></section>
+
+<style>.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:9}.modal .box{max-width:440px;width:100%}</style>
+<div id="modal" class="modal hide"><div class="box grid"><h2 id="mT"></h2><p id="mB" style="margin:0;color:var(--t)"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="mOk">ตกลง</button><button class="btn k" id="mNo">ยกเลิก</button></div></div></div>
+
+<p class="credit">By Pang Panthi (ครูแป้ง)</p>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), V=['login','map','brief','exam','result','review','weak','report'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,'');
+const COLORS=['#FF8A3D','#3B82F6','#2BD46A','#FF5FA2','#A855F7','#FFCD1F'];
+const PLACES=['ท่าเรือคำศัพท์','หาดสำนวน','ป่าประโยค','ถ้ำร้อยกรอง','ภูเขาจับใจความ','หมู่บ้านจดหมาย','ทุ่งโฆษณา','ลำธารราชาศัพท์','ปราสาทวรรณคดี','ยอดเขาพิชิต'];
+let B=null, P=null, run=null, last=null;
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const uid=()=>P?(P.name+'|'+P.room+'|'+P.no):'';
+const hist=()=>ls.get('onet_h_'+uid(),[]);
+const saveHist=h=>ls.set('onet_h_'+uid(),h);
+
+function avatar(c,w=120){return `<svg width="${w}" height="${w*1.27}" viewBox="0 0 150 190" role="img" aria-label="อวตารของผู้เล่น"><rect x="45" y="6" width="60" height="56" rx="6" fill="#F5C9A0" stroke="#0B0F22" stroke-width="4"/><rect x="45" y="6" width="60" height="16" rx="4" fill="#3A2A1E" stroke="#0B0F22" stroke-width="4"/><rect x="60" y="32" width="8" height="10" fill="#0B0F22"/><rect x="82" y="32" width="8" height="10" fill="#0B0F22"/><path d="M63 49q12 9 24 0" fill="none" stroke="#0B0F22" stroke-width="4" stroke-linecap="round"/><rect x="38" y="66" width="74" height="64" rx="6" fill="${c}" stroke="#0B0F22" stroke-width="4"/><rect x="64" y="80" width="22" height="22" rx="3" fill="#FFCD1F" stroke="#0B0F22" stroke-width="3"/><rect x="10" y="68" width="26" height="58" rx="6" fill="#F5C9A0" stroke="#0B0F22" stroke-width="4"/><rect x="114" y="68" width="26" height="58" rx="6" fill="#F5C9A0" stroke="#0B0F22" stroke-width="4"/><rect x="40" y="132" width="34" height="52" rx="5" fill="#3B4CCA" stroke="#0B0F22" stroke-width="4"/><rect x="76" y="132" width="34" height="52" rx="5" fill="#3B4CCA" stroke="#0B0F22" stroke-width="4"/></svg>`}
+
+function ask(t,b,ok){$('#mT').textContent=t;$('#mB').textContent=b;$('#modal').classList.remove('hide');$('#mNo').classList.toggle('hide',!ok);
+$('#mOk').onclick=()=>{$('#modal').classList.add('hide');ok&&ok()};$('#mNo').onclick=()=>$('#modal').classList.add('hide')}
+
+function show(v){V.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));const g=v!=='login'&&v!=='exam';$('#hud').classList.toggle('hide',!g||!P);$('#nav').classList.toggle('hide',!g||!P);if(g&&P)hud();window.scrollTo(0,0);
+if(['map','weak','report','login'].includes(v)){try{history.replaceState(null,'','#'+v)}catch(e){}}}
+
+function stats(){const h=hist();let xp=0;h.forEach(a=>xp+=a.correct*10+a.stars*30);const best={};h.forEach(a=>{if(a.kind==='year')best[a.year]=Math.max(best[a.year]||0,a.stars)});
+const days=[...new Set(h.map(a=>a.day))].sort().reverse();let st=0;let d=new Date();for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(days.includes(k)){st++;d.setDate(d.getDate()-1)}else break}
+return{xp,lv:Math.floor(xp/400)+1,pct:Math.round(xp%400/4),best,streak:st,stars:Object.values(best).reduce((a,b)=>a+b,0)}}
+function hud(){const s=stats();$('#hud').innerHTML=`<div class="pill" style="padding:4px 12px 4px 4px">${avatar(P.color,34)}<div><div>${esc(P.name)} <span class="muted">${esc(P.cls)}/${esc(P.room)} เลขที่ ${esc(P.no)}</span></div><div style="display:flex;gap:8px;align-items:center"><span class="chip" style="background:var(--b)">เลเวล ${s.lv}</span><div class="bar" style="width:120px"><i style="width:${s.pct}%"></i></div></div></div></div><div style="flex:1"></div><div class="pill">★ ${s.stars}/30 ดาว</div><div class="pill">${s.xp} XP</div><div class="pill" title="วันที่เล่นต่อเนื่อง">ไฟ ${s.streak} วัน</div>`}
+
+/* login */
+function login(){const c=P?.color||COLORS[0];$('#avatarBig').innerHTML=avatar(c,110);$('#colors').innerHTML=COLORS.map(x=>`<button type="button" aria-label="สี" data-c="${x}" style="width:44px;height:44px;border-radius:10px;border:3px solid ${x===c?'#fff':'#0B0F22'};background:${x};cursor:pointer"></button>`).join('');
+$('#colors').dataset.c=c;if(P){$('#iName').value=P.name;$('#iRoom').value=P.room;$('#iNo').value=P.no;$('#iCls').value=P.cls}show('login')}
+$('#colors').onclick=e=>{const c=e.target.dataset.c;if(!c)return;$('#colors').dataset.c=c;[...$('#colors').children].forEach(b=>b.style.borderColor=b.dataset.c===c?'#fff':'#0B0F22');$('#avatarBig').innerHTML=avatar(c,110)};
+$('#fLogin').onsubmit=e=>{e.preventDefault();P={name:$('#iName').value.trim(),cls:$('#iCls').value,room:$('#iRoom').value.trim()||'-',no:$('#iNo').value.trim(),color:$('#colors').dataset.c};ls.set('onet_p',P);const all=ls.get('onet_players',[]);if(!all.find(x=>x.id===uid()))all.push({id:uid(),...P});ls.set('onet_players',all);map()};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>({map,weak,report,login}[b.dataset.go])());
+
+/* map */
+const Y=()=>Object.keys(B.years).sort();
+function map(){const s=stats(),cols=['#2BD46A','#FFCD1F','#9AA3C7','#FF5FA2'];
+$('#stages').innerHTML=Y().map((y,i)=>{const st=s.best[y];const boss=i===9;return `<button class="st" data-y="${y}"><div class="roof" style="background:${st!=null?cols[0]:boss?cols[3]:cols[2]}"></div><div class="bd"><div style="font-size:12px;font-weight:700">ด่าน ${i+1}</div><div style="font-size:24px;font-weight:800;line-height:1.1">${y}</div><div style="font-size:13px">${PLACES[i]}</div><div style="font-size:12px;margin-top:2px">${B.years[y].questions.length} ข้อ</div></div><div class="stars" aria-label="${st||0} ดาว">${'★'.repeat(st||0)}${'☆'.repeat(3-(st||0))}</div></button>`}).join('');
+$('#stages').querySelectorAll('.st').forEach(b=>b.onclick=()=>brief(b.dataset.y));
+const r=ls.get('onet_run_'+uid(),null);$('#resume').innerHTML=r?`<button class="btn y" id="bRes">เล่นต่อ: ${esc(r.title)}</button>`:'';if(r)$('#bRes').onclick=()=>{run=r;exam()};show('map')}
+
+const mins=n=>Math.max(15,Math.round(n*1.9/5)*5);
+function maxPts(qs,y){return qs.reduce((a,q)=>a+pts(q,y),0)}
+function pts(q,y){const d=B.years[y];return q.multi?(d.multiPoints||5):d.points}
+function brief(y){const d=B.years[y],n=d.questions.length,i=Y().indexOf(y),best=stats().best[y];
+$('#v-brief').innerHTML=`<div class="box" style="max-width:900px;margin:0 auto;padding:0;overflow:hidden"><div style="background:var(--y);color:#1A1300;border-bottom:4px solid var(--ln);padding:18px 22px"><div style="font-weight:700">ด่าน ${i+1} · ${PLACES[i]}</div><h1 style="text-shadow:none">ข้อสอบ O-NET ปีการศึกษา ${y}</h1>${d.date?`<div>สอบจริง ${esc(d.date)}</div>`:''}</div>
+<div style="padding:20px 22px" class="grid"><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="box" style="background:var(--bg);text-align:center;padding:10px"><div style="font-size:30px;font-weight:800;color:var(--y)">${n}</div><div class="muted">ข้อ ปรนัย</div></div><div class="box" style="background:var(--bg);text-align:center;padding:10px"><div style="font-size:30px;font-weight:800;color:#7FB2FF">${mins(n)}</div><div class="muted">นาที</div></div><div class="box" style="background:var(--bg);text-align:center;padding:10px"><div style="font-size:30px;font-weight:800;color:var(--g)">${maxPts(d.questions,y)}</div><div class="muted">คะแนนเต็ม</div></div></div>
+<ul style="margin:0;padding-left:22px;color:#E3E7FF"><li>กดเลขข้อที่แผงเพื่อข้ามไปมา ปักธงข้อที่ไม่แน่ใจได้</li><li>เฉลยและวิธีคิดเปิดให้ดู <b style="color:var(--y)">หลังส่งคำตอบ</b> เท่านั้น</li>${d.multiPoints?'<li>ข้อ 31–35 เลือก 2 คำตอบ ต้องถูกทั้งคู่จึงได้คะแนน</li>':''}<li>คะแนนคิดตามเกณฑ์ของปี ${y}: ข้อละ ${d.points} คะแนน${d.multiPoints?` (ข้อเลือก 2 คำตอบ ข้อละ ${d.multiPoints})`:''}</li></ul>
+<div role="radiogroup" aria-label="โหมด" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><label class="box" style="flex-direction:row;gap:10px;padding:12px;cursor:pointer"><input type="radio" name="md" value="real" checked style="width:22px;height:22px"><span><b>สอบจริง</b><br><span class="muted">จับเวลา ${mins(n)} นาที หมดเวลาส่งอัตโนมัติ</span></span></label><label class="box" style="flex-direction:row;gap:10px;padding:12px;cursor:pointer"><input type="radio" name="md" value="prac" style="width:22px;height:22px"><span><b>ฝึกซ้อม</b><br><span class="muted">ไม่จับเวลา พักแล้วเล่นต่อได้</span></span></label></div>
+${best!=null?`<p class="muted" style="margin:0">ผลดีที่สุดของคุณในด่านนี้: ${'★'.repeat(best)}${'☆'.repeat(3-best)}</p>`:''}
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bGo" style="min-height:62px;font-size:24px;flex:1">เริ่มด่าน!</button><button class="btn k" id="bBack">กลับแผนที่</button></div></div></div>`;
+$('#bBack').onclick=map;$('#bGo').onclick=()=>{const m=document.querySelector('[name=md]:checked').value;start({kind:'year',year:y,title:'ปีการศึกษา '+y,items:d.questions.map(q=>({y,n:q.n})),timed:m==='real',sec:mins(n)*60})};show('brief')}
+
+function start(r){run={...r,ans:{},flag:{},cur:0,left:r.sec,t0:Date.now()};ls.set('onet_run_'+uid(),run);exam()}
+const Q=it=>B.years[it.y].questions.find(q=>q.n===it.n);
+function render(html){return html.replace(/\[\[IMG:([^|\]]+)\|([^\]]*)\]\]/g,(m,f,a)=>`<img src="figs/${f}" alt="${esc(a)}">`).replace(/\[\[BAR:([^|\]]+)\|([^\]]*)\]\]/g,(m,t,d)=>{const r=d.split(';').map(x=>x.split(':'));const mx=Math.max(...r.map(x=>+x[1]));return `<p class="pt">${t}</p>`+r.map(([l,v])=>`<div class="hb"><span>${l}</span><i style="width:${v/mx*100}%"></i><span>${v}</span></div>`).join('')})}
+function passage(it){const q=Q(it);if(!q.passage)return'';const p=B.years[it.y].passages[q.passage];let h=p.html;if(!/^\s*</.test(h))h=`<p class="ind">${h}</p>`;return `<div class="pass"><p class="pt">${p.title}</p>${render(h)}</div>`}
+let tick=null;
+function exam(){clearInterval(tick);show('exam');draw();if(run.timed)tick=setInterval(()=>{run.left=Math.max(0,run.sec-Math.floor((Date.now()-run.t0)/1000));const el=$('#clk');if(el){el.textContent=fmt(run.left);$('#clkb').style.width=run.left/run.sec*100+'%'}if(run.left<=0){clearInterval(tick);ask('หมดเวลา!','ระบบส่งคำตอบให้อัตโนมัติแล้ว',null);finish()}},1000)}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function draw(){const it=run.items[run.cur],q=Q(it),a=run.ans[run.cur]||[],N=run.items.length,done=Object.keys(run.ans).filter(k=>run.ans[k].length).length;
+const label=run.kind==='year'?`ข้อ ${q.n} / ${N}`:`ข้อ ${run.cur+1} / ${N} <span style="font-weight:400;font-size:14px">(ปี ${it.y} ข้อ ${q.n})</span>`;
+$('#v-exam').innerHTML=`<div class="exhead box" style="padding:10px 14px"><div style="flex:1 1 220px"><div class="muted">${run.timed?'โหมดสอบจริง':'โหมดฝึกซ้อม'}</div><div style="font-weight:800;font-size:19px">${esc(run.title)}</div></div>${run.timed?`<div style="flex:1 1 220px"><div style="display:flex;justify-content:space-between"><span>เวลาที่เหลือ</span><b id="clk" style="font-size:22px;color:var(--y)">${fmt(run.left)}</b></div><div class="bar"><i id="clkb" style="width:${run.left/run.sec*100}%;background:var(--y)"></i></div></div>`:''}<button class="btn k" id="bPause">พัก</button><button class="btn r" id="bSend">ส่งคำตอบ</button></div>
+<div class="exam"><main class="qcard"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><span class="chip" style="background:#2E2A8C;color:#fff;font-size:17px;font-family:Kanit">${label}</span>${run.flag[run.cur]?'<span class="chip" style="background:var(--o)">ปักธงไว้</span>':''}${q.multi?'<span class="chip" style="background:var(--p)">เลือก 2 คำตอบ</span>':''}</div>
+${q.void?`<p class="stem">ข้อนี้ในข้อสอบพิมพ์ซ้ำกับข้อก่อนหน้า สทศ. ให้คะแนนทุกคน ข้ามได้เลย</p>`:`${passage(it)}<p class="stem">${q.stem}</p><div role="${q.multi?'group':'radiogroup'}">${q.choices.map((c,i)=>`<button class="opt ${a.includes(i+1)?'on':''}" data-i="${i+1}" role="${q.multi?'checkbox':'radio'}" aria-checked="${a.includes(i+1)}"><span class="n">${i+1}</span><span>${c}</span></button>`).join('')}</div>`}
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;font-family:Kanit;margin-top:6px"><button class="btn k" id="bPrev" ${run.cur?'':'disabled'}>ข้อก่อนหน้า</button><button class="btn" style="background:var(--o)" id="bFlag">${run.flag[run.cur]?'เอาธงออก':'ปักธง'}</button><button class="btn b" id="bNext">${run.cur<N-1?'ข้อถัดไป':'ไปส่งคำตอบ'}</button></div></main>
+<aside class="side"><div class="box"><h2 style="font-size:18px">แผงเลือกข้อ</h2><p class="muted" style="margin:2px 0 10px">ตอบแล้ว ${done} / ${N}</p><nav class="cells" aria-label="ไปยังข้อ">${run.items.map((x,i)=>`<button class="cell ${i===run.cur?'c':run.flag[i]?'f':(run.ans[i]||[]).length||Q(x).void?'a':''}" data-j="${i}">${run.kind==='year'?Q(x).n:i+1}</button>`).join('')}</nav><p class="muted" style="margin:10px 0 0">เขียว = ตอบแล้ว · ส้ม = ปักธง · เหลือง = ข้อนี้</p></div>
+<div class="box muted"><b style="color:#fff">เคล็ดลับ:</b> คำที่ขีดเส้นใต้ เช่น <u>ไม่</u> <u>ไม่ถูกต้อง</u> แปลว่าให้หาข้อที่ผิด</div></aside></div>`;
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;let s=run.ans[run.cur]||[];if(q.multi){s=s.includes(i)?s.filter(x=>x!==i):[...s,i].slice(-2)}else s=[i];run.ans[run.cur]=s;save();draw()});
+document.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{run.cur=+b.dataset.j;save();draw()});
+$('#bPrev').onclick=()=>{run.cur--;save();draw()};$('#bNext').onclick=()=>{if(run.cur<N-1){run.cur++;save();draw()}else confirmSend()};
+$('#bFlag').onclick=()=>{run.flag[run.cur]=!run.flag[run.cur];save();draw()};$('#bSend').onclick=confirmSend;
+$('#bPause').onclick=()=>{clearInterval(tick);save();map()};window.scrollTo(0,0)}
+function save(){ls.set('onet_run_'+uid(),run)}
+function confirmSend(){const N=run.items.length,miss=run.items.filter((x,i)=>!Q(x).void&&!(run.ans[i]||[]).length).length;ask('ส่งคำตอบเลยไหม?',miss?`ยังไม่ได้ตอบ ${miss} ข้อ ส่งแล้วจะแก้ไม่ได้`:'ตอบครบทุกข้อแล้ว ส่งแล้วจะเห็นเฉลยและวิธีคิด',finish)}
+
+function finish(){clearInterval(tick);let got=0,max=0,correct=0;const top={},res=[];
+run.items.forEach((it,i)=>{const q=Q(it),a=(run.ans[i]||[]).slice().sort(),k=q.answer.slice().sort();const ok=q.void||(a.length===k.length&&a.every((x,j)=>x===k[j]));const p=run.kind==='year'?pts(q,it.y):1;max+=p;if(ok){got+=p;correct++}res.push(ok);if(!q.void){top[q.topic]=top[q.topic]||[0,0];top[q.topic][1]++;if(ok)top[q.topic][0]++}});
+const pct=Math.round(got/max*100),stars=pct>=85?3:pct>=70?2:pct>=50?1:0,d=new Date();
+const used=run.timed?run.sec-run.left:Math.round((Date.now()-run.t0)/1000);
+last={kind:run.kind,year:run.year,title:run.title,items:run.items,ans:run.ans,res,got:+got.toFixed(2),max,pct,stars,correct,n:run.items.length,top,used,timed:run.timed,day:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),at:d.toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})};
+const h=hist();h.push(last);saveHist(h);try{localStorage.removeItem('onet_run_'+uid())}catch(e){}run=null;result(last)}
+
+const TN=k=>B.topics[k];
+function result(a){last=a;const st=a.stars;
+$('#v-result').innerHTML=`<div class="grid" style="max-width:880px;margin:0 auto"><div class="box grid" style="text-align:center;justify-items:center"><span class="chip" style="background:var(--g);font-size:15px">${esc(a.title)}</span><h1 style="color:var(--y)">${st?'ผ่านด่านแล้ว!':'สู้ใหม่อีกรอบ!'}</h1><div class="stars" style="font-size:64px;line-height:1">${'★'.repeat(st)}<span style="color:#3A4270">${'★'.repeat(3-st)}</span></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));width:100%"><div class="box" style="background:var(--bg)"><div style="font-size:36px;font-weight:800">${a.correct}<span class="muted">/${a.n}</span></div><div class="muted">ข้อที่ถูก</div></div><div class="box" style="background:var(--bg)"><div style="font-size:36px;font-weight:800">${a.got}<span class="muted">/${a.max}</span></div><div class="muted">${a.kind==='year'?'คะแนนตามเกณฑ์ปี '+a.year:'คะแนน'} (${a.pct}%)</div></div><div class="box" style="background:var(--bg)"><div style="font-size:36px;font-weight:800">${fmt(a.used)}</div><div class="muted">เวลาที่ใช้</div></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><span class="pill">+${a.correct*10+st*30} XP</span>${st===3?'<span class="pill" style="background:var(--p);color:#2A0016">เหรียญตรา 3 ดาว</span>':''}</div></div>
+<div class="box"><h2>คะแนนรายหัวข้อ</h2><div class="grid" style="margin-top:10px;gap:8px">${Object.entries(a.top).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).map(([k,[o,n]])=>{const p=o/n*100,c=p>=80?'var(--g)':p>=60?'var(--y)':'var(--p)';return `<div style="display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr) 70px;gap:10px;align-items:center"><span>${TN(k)}</span><div class="bar" style="height:20px"><i style="width:${p}%;background:${c}"></i></div><b style="text-align:right">${o}/${n}</b></div>`}).join('')}</div></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><button class="btn" id="rRev" style="min-height:60px">ดูเฉลยวิธีคิด</button><button class="btn y" id="rWeak" style="min-height:60px">ซ่อมจุดอ่อน</button><button class="btn k" id="rMap" style="min-height:60px">กลับแผนที่</button></div></div>`;
+$('#rRev').onclick=()=>review(a,'wrong');$('#rWeak').onclick=weak;$('#rMap').onclick=map;show('result')}
+
+function review(a,f){const idx=a.items.map((x,i)=>i).filter(i=>f==='all'||!a.res[i]);
+$('#v-review').innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px"><button class="btn k" id="vBack">ผลด่าน</button><h1 style="flex:1;font-size:28px">เฉลยวิธีคิด · ${esc(a.title)}</h1><button class="btn ${f==='wrong'?'p':'k'}" id="vW">ตอบผิด ${a.res.filter(x=>!x).length}</button><button class="btn ${f==='all'?'y':'k'}" id="vA">ทั้งหมด ${a.n}</button></div>
+${idx.length?'':'<div class="box">ถูกทุกข้อ เก่งมาก!</div>'}${idx.map(i=>{const it=a.items[i],q=Q(it),my=a.ans[i]||[];return `<article class="qcard" style="margin-bottom:18px;padding:0;overflow:hidden"><div style="background:${a.res[i]?'#2BD46A':'#FF5FA2'};border-bottom:4px solid #0B0F22;padding:8px 16px;font-family:Kanit;display:flex;flex-wrap:wrap;gap:10px"><b>${a.kind==='year'?'ข้อ '+q.n:'ข้อ '+(i+1)+' (ปี '+it.y+' ข้อ '+q.n+')'}</b><span>${a.res[i]?'ตอบถูก':'ตอบผิด'}</span><span style="flex:1"></span><span>หัวข้อ: ${TN(q.topic)}</span></div><div style="padding:16px">
+${q.void?'<p>ข้อนี้ สทศ. ให้คะแนนทุกคน</p>':`${passage(it)}<p class="stem">${q.stem}</p>${q.choices.map((c,j)=>{const ok=q.answer.includes(j+1),mine=my.includes(j+1);return `<div class="opt ${ok?'ok':mine?'bad':''}" style="cursor:default"><span class="n">${j+1}</span><span style="flex:1">${c}</span>${ok?'<b style="color:#0B6B3C;font-size:14px">คำตอบที่ถูก</b>':''}${mine&&!ok?'<b style="color:#9C1048;font-size:14px">คุณตอบ</b>':''}</div>`}).join('')}${my.length?'':'<p class="muted" style="color:#9C1048">ไม่ได้ตอบข้อนี้</p>'}
+<div class="exp"><b style="font-family:Kanit;color:#2E2A8C">วิธีคิด</b><ol>${q.exp.map(e=>`<li>${esc(e)}</li>`).join('')}</ol></div>${q.tip?`<div class="tip"><b style="font-family:Kanit">จำไว้:</b> ${esc(q.tip)}</div>`:''}`}</div></article>`}).join('')}`;
+$('#vBack').onclick=()=>result(a);$('#vW').onclick=()=>review(a,'wrong');$('#vA').onclick=()=>review(a,'all');show('review')}
+
+function topicAgg(h){const t={};h.forEach(a=>Object.entries(a.top).forEach(([k,[o,n]])=>{t[k]=t[k]||[0,0];t[k][0]+=o;t[k][1]+=n}));return t}
+function weak(){const h=hist(),t=topicAgg(h),rows=Object.entries(t).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]);
+if(!rows.length){$('#v-weak').innerHTML=`<div class="box"><h2>ยังไม่มีข้อมูล</h2><p class="muted">เล่นอย่างน้อย 1 ด่าน แล้วระบบจะวิเคราะห์จุดอ่อนรายหัวข้อให้</p><button class="btn" id="wMap">ไปที่แผนที่</button></div>`;$('#wMap').onclick=map;show('weak');return}
+const [bk,[bo,bn]]=rows[0];
+$('#v-weak').innerHTML=`<h1 style="margin-bottom:14px">ค่าพลังภาษาไทยของฉัน</h1><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div class="box" style="flex:999 1 520px"><p class="muted" style="margin:0 0 10px">รวมจาก ${h.length} ครั้งที่เล่น · ${rows.reduce((a,r)=>a+r[1][1],0)} ข้อ</p>${rows.map(([k,[o,n]])=>{const p=Math.round(o/n*100),c=p>=80?'#2BD46A':p>=60?'#FFCD1F':'#FF5FA2',f=Math.round(p/10);return `<div style="display:grid;grid-template-columns:minmax(110px,220px) minmax(0,1fr) 54px;gap:10px;align-items:center;margin-bottom:8px"><span>${TN(k)}</span><div style="display:grid;grid-template-columns:repeat(10,1fr);gap:3px" role="img" aria-label="${p}%">${Array.from({length:10},(_,i)=>`<span style="height:20px;border:2px solid #0B0F22;border-radius:4px;background:${i<f?c:'#151A33'}"></span>`).join('')}</div><b style="text-align:right;color:${p>=60?'#fff':'#FF8FC0'}">${p}%</b></div>`}).join('')}<p class="muted">สีชมพู = ต่ำกว่า 60% ควรซ่อมก่อน · เหลือง = 60–79% · เขียว = 80% ขึ้นไป</p></div>
+<div class="box" style="flex:1 1 300px;background:var(--p);color:#2A0016"><div style="font-weight:800;font-size:14px">บอสจุดอ่อน</div><h2 style="font-size:28px">${TN(bk)}</h2><p>ตอบถูก ${bo} จาก ${bn} ข้อ (${Math.round(bo/bn*100)}%)</p><button class="btn" id="wBoss" style="width:100%;min-height:58px">สู้บอส 10 ข้อ</button><p style="font-size:13px;margin:8px 0 0">โจทย์คละจากข้อสอบจริงทุกปีในหัวข้อนี้ ไม่จับเวลา เฉลยหลังส่ง</p></div></div>`;
+$('#wBoss').onclick=()=>{const pool=[];Y().forEach(y=>B.years[y].questions.forEach(q=>{if(q.topic===bk&&!q.void)pool.push({y,n:q.n})}));pool.sort(()=>Math.random()-.5);start({kind:'boss',title:'สู้บอส: '+TN(bk),items:pool.slice(0,10),timed:false,sec:0})};show('weak')}
+
+function report(){const h=hist(),s=stats(),t=topicAgg(h);const ys=h.filter(a=>a.kind==='year');
+const txt=[`รายงานผล O-NET ภาษาไทย ป.6 (ระบบจำลองสอบ)`,`ชื่อ: ${P.name}  ชั้น ${P.cls}/${P.room}  เลขที่ ${P.no}`,`เล่นทั้งหมด ${h.length} ครั้ง · ดาว ${s.stars}/30 · เลเวล ${s.lv}`,'',`ผลรายชุด:`,...ys.map(a=>`- ปี ${a.year}: ${a.got}/${a.max} คะแนน (${a.pct}%) ถูก ${a.correct}/${a.n} ข้อ ${a.timed?'สอบจริง':'ฝึก'} ${fmt(a.used)} นาที · ${a.at}`),'',`ผลรายหัวข้อ:`,...Object.entries(t).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).map(([k,[o,n]])=>`- ${TN(k)}: ${o}/${n} (${Math.round(o/n*100)}%)`)].join('\n');
+$('#v-report').innerHTML=`<div class="box" style="background:#FBF8F0;color:#1B1F3B;max-width:900px;margin:0 auto"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:3px solid #0B0F22;padding-bottom:12px;margin-bottom:12px">${avatar(P.color,50)}<div style="flex:1"><h1 style="text-shadow:none;font-size:28px">รายงานผลรายบุคคล</h1><div style="font-size:18px"><b>${esc(P.name)}</b> · ชั้น ${esc(P.cls)}/${esc(P.room)} เลขที่ ${esc(P.no)}</div></div><button class="btn y" id="pCopy">คัดลอกรายงาน</button></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:14px">${[['ครั้งที่เล่น',h.length],['ดาวสะสม',s.stars+'/30'],['ด่านที่ผ่าน',Object.values(s.best).filter(x=>x>0).length+'/10'],['เลเวล',s.lv]].map(([a,b])=>`<div style="border:2px solid #CDD2E6;border-radius:12px;padding:8px 12px"><div style="font-size:26px;font-weight:800">${b}</div><div style="font-size:14px;color:#5B6178">${a}</div></div>`).join('')}</div>
+<h2>ผลรายชุดข้อสอบ</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 16px"><tr style="background:#2E2A8C;color:#fff;text-align:left"><th style="padding:6px">ปีการศึกษา</th><th>คะแนน</th><th>%</th><th>ข้อที่ถูก</th><th>โหมด</th><th>เวลา</th><th>วันที่</th></tr>${ys.length?ys.map(a=>`<tr style="border-bottom:1px solid #CDD2E6"><td style="padding:6px">${a.year}</td><td>${a.got}/${a.max}</td><td>${a.pct}</td><td>${a.correct}/${a.n}</td><td>${a.timed?'สอบจริง':'ฝึก'}</td><td>${fmt(a.used)}</td><td style="white-space:nowrap">${esc(a.at)}</td></tr>`).join(''):'<tr><td colspan="7" style="padding:8px">ยังไม่ได้ทำข้อสอบชุดใด</td></tr>'}</table></div>
+<h2>ผลรายหัวข้อ</h2><div style="margin:8px 0">${Object.entries(t).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).map(([k,[o,n]])=>{const p=Math.round(o/n*100);return `<div style="display:grid;grid-template-columns:minmax(110px,230px) minmax(0,1fr) 90px;gap:10px;align-items:center;margin-bottom:6px"><span>${TN(k)}</span><div style="height:14px;background:#E3E6F2;border-radius:7px;overflow:hidden"><i style="display:block;height:100%;width:${p}%;background:${p>=80?'#0F9D58':p>=60?'#E3A01A':'#C2185B'}"></i></div><span style="text-align:right">${o}/${n} (${p}%)</span></div>`}).join('')||'<p>ยังไม่มีข้อมูล</p>'}</div>
+<p style="font-size:14px;color:#5B6178;margin:10px 0 0">กด "คัดลอกรายงาน" แล้ววางส่งให้ครูทางไลน์หรืออีเมล</p></div>`;
+$('#pCopy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);ask('คัดลอกแล้ว','วางส่งให้ครูได้เลย',null)}catch(e){ask('คัดลอกไม่ได้','ลองกดค้างที่ข้อความรายงานแล้วคัดลอกเอง',null)}};show('report')}
+
+fetch('bank.json').then(r=>r.json()).then(d=>{B=d;P=ls.get('onet_p',null);const h=location.hash.slice(1);if(!P)login();else({weak,report}[h]||map)()}).catch(()=>{document.querySelector('.wrap').insertAdjacentHTML('afterbegin','<div class="box">โหลดข้อสอบไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง</div>')});
+}
+</script>
+</body></html>
