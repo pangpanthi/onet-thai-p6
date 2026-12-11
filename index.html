@@ -34,7 +34,7 @@ label{display:flex;flex-direction:column;gap:4px;font-weight:500}
 <div class="wrap">
 <header id="hud" class="top hide"></header>
 <nav id="nav" class="nav hide">
-<button class="btn" data-go="map">แผนที่</button><button class="btn k" data-go="weak">จุดอ่อนของฉัน</button><button class="btn k" data-go="report">รายงานผลรายบุคคล</button><button class="btn k" data-go="login">เปลี่ยนผู้เล่น</button>
+<button class="btn" data-go="map">แผนที่</button><button class="btn k" data-go="progress">พัฒนาการของฉัน</button><button class="btn k" data-go="weak">จุดอ่อนของฉัน</button><button class="btn k" data-go="report">รายงานผลรายบุคคล</button><button class="btn k" data-go="login">เปลี่ยนผู้เล่น</button>
 </nav>
 
 <style>
@@ -57,9 +57,11 @@ label{display:flex;flex-direction:column;gap:4px;font-weight:500}
 <label>ห้อง<input id="iRoom" inputmode="numeric" placeholder="1"></label>
 <label>เลขที่<input id="iNo" inputmode="numeric" required placeholder="12"></label>
 </div>
+<label>รหัส PIN 4 ตัว <span class="muted">(ตั้งเองครั้งแรก ใช้ทุกครั้งที่กลับมาเล่น)</span><input id="iPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••"></label>
+<p id="loginMsg" class="muted" style="margin:0;color:#FF8FC0"></p>
 <label>สีชุดอวตาร<div id="colors" style="display:flex;gap:8px;flex-wrap:wrap"></div></label>
 <button class="btn" style="min-height:58px;font-size:22px">เล่นเลย!</button>
-<p class="muted" style="margin:0">ความคืบหน้าเก็บไว้ในเครื่องนี้ ถ้าใช้เครื่องร่วมกัน ให้กด "เปลี่ยนผู้เล่น" แล้วลงชื่อของตัวเอง</p>
+<p class="muted" style="margin:0"><span id="syncNote">ความคืบหน้าเก็บไว้ในเครื่องนี้</span> ถ้าใช้เครื่องร่วมกัน ให้กด "เปลี่ยนผู้เล่น" แล้วลงชื่อของตัวเอง</p>
 </form>
 </section>
 
@@ -108,6 +110,7 @@ label{display:flex;flex-direction:column;gap:4px;font-weight:500}
 <section id="v-review" class="hide"></section>
 <section id="v-weak" class="hide"></section>
 <section id="v-report" class="hide"></section>
+<section id="v-progress" class="hide"></section>
 
 <style>.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:9}.modal .box{max-width:440px;width:100%}</style>
 <div id="modal" class="modal hide"><div class="box grid"><h2 id="mT"></h2><p id="mB" style="margin:0;color:var(--t)"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="mOk">ตกลง</button><button class="btn k" id="mNo">ยกเลิก</button></div></div></div>
@@ -117,14 +120,20 @@ label{display:flex;flex-direction:column;gap:4px;font-weight:500}
 
 <script>
 {
-const $=s=>document.querySelector(s), V=['login','map','brief','exam','result','review','weak','report'];
+const $=s=>document.querySelector(s), V=['login','map','brief','exam','result','review','weak','report','progress'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=s=>String(s).replace(/<[^>]+>/g,'');
 const COLORS=['#FF8A3D','#3B82F6','#2BD46A','#FF5FA2','#A855F7','#FFCD1F'];
 const PLACES=['ท่าเรือคำศัพท์','หาดสำนวน','ป่าประโยค','ถ้ำร้อยกรอง','ภูเขาจับใจความ','หมู่บ้านจดหมาย','ทุ่งโฆษณา','ลำธารราชาศัพท์','ปราสาทวรรณคดี','ยอดเขาพิชิต'];
 let B=null, P=null, run=null, last=null;
+/* ใส่ลิงก์ Web App ของ Google Apps Script ที่นี่ (เว้นว่าง = เก็บในเครื่องอย่างเดียว) */
+const SYNC_URL='';
+const norm=s=>String(s||'').trim().replace(/\s+/g,' ');
+async function api(body){const r=await fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}
+const slim=a=>({...a,items:a.items,ans:a.ans,res:a.res});
+async function flush(){if(!SYNC_URL||!P)return;const q=ls.get('onet_q_'+uid(),[]);if(!q.length)return;try{const r=await api({action:'save',id:uid(),pin:P.pin,attempts:q});if(r.ok)ls.set('onet_q_'+uid(),[])}catch(e){}}
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const uid=()=>P?(P.name+'|'+P.room+'|'+P.no):'';
+const uid=()=>P?(norm(P.name)+'|'+norm(P.room)+'|'+norm(P.no)):'';
 const hist=()=>ls.get('onet_h_'+uid(),[]);
 const saveHist=h=>ls.set('onet_h_'+uid(),h);
 
@@ -134,7 +143,7 @@ function ask(t,b,ok){$('#mT').textContent=t;$('#mB').textContent=b;$('#modal').c
 $('#mOk').onclick=()=>{$('#modal').classList.add('hide');ok&&ok()};$('#mNo').onclick=()=>$('#modal').classList.add('hide')}
 
 function show(v){V.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));const g=v!=='login'&&v!=='exam';$('#hud').classList.toggle('hide',!g||!P);$('#nav').classList.toggle('hide',!g||!P);if(g&&P)hud();window.scrollTo(0,0);
-if(['map','weak','report','login'].includes(v)){try{history.replaceState(null,'','#'+v)}catch(e){}}}
+if(['map','weak','report','login','progress'].includes(v)){try{history.replaceState(null,'','#'+v)}catch(e){}}}
 
 function stats(){const h=hist();let xp=0;h.forEach(a=>xp+=a.correct*10+a.stars*30);const best={};h.forEach(a=>{if(a.kind==='year')best[a.year]=Math.max(best[a.year]||0,a.stars)});
 const days=[...new Set(h.map(a=>a.day))].sort().reverse();let st=0;let d=new Date();for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(days.includes(k)){st++;d.setDate(d.getDate()-1)}else break}
@@ -143,10 +152,17 @@ function hud(){const s=stats();$('#hud').innerHTML=`<div class="pill" style="pad
 
 /* login */
 function login(){const c=P?.color||COLORS[0];$('#avatarBig').innerHTML=avatar(c,110);$('#colors').innerHTML=COLORS.map(x=>`<button type="button" aria-label="สี" data-c="${x}" style="width:44px;height:44px;border-radius:10px;border:3px solid ${x===c?'#fff':'#0B0F22'};background:${x};cursor:pointer"></button>`).join('');
-$('#colors').dataset.c=c;if(P){$('#iName').value=P.name;$('#iRoom').value=P.room;$('#iNo').value=P.no;$('#iCls').value=P.cls}show('login')}
+$('#colors').dataset.c=c;$('#syncNote').textContent=SYNC_URL?'ประวัติเก็บไว้ที่ระบบของครู เปลี่ยนเครื่องเล่นได้ แค่ใส่ชื่อและ PIN เดิม':'ความคืบหน้าเก็บไว้ในเครื่องนี้';if(P){$('#iName').value=P.name;$('#iRoom').value=P.room;$('#iNo').value=P.no;$('#iCls').value=P.cls}show('login')}
 $('#colors').onclick=e=>{const c=e.target.dataset.c;if(!c)return;$('#colors').dataset.c=c;[...$('#colors').children].forEach(b=>b.style.borderColor=b.dataset.c===c?'#fff':'#0B0F22');$('#avatarBig').innerHTML=avatar(c,110)};
-$('#fLogin').onsubmit=e=>{e.preventDefault();P={name:$('#iName').value.trim(),cls:$('#iCls').value,room:$('#iRoom').value.trim()||'-',no:$('#iNo').value.trim(),color:$('#colors').dataset.c};ls.set('onet_p',P);const all=ls.get('onet_players',[]);if(!all.find(x=>x.id===uid()))all.push({id:uid(),...P});ls.set('onet_players',all);map()};
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>({map,weak,report,login}[b.dataset.go])());
+$('#fLogin').onsubmit=async e=>{e.preventDefault();const pin=$('#iPin').value.trim();if(!/^\d{4}$/.test(pin)){$('#loginMsg').textContent='PIN ต้องเป็นตัวเลข 4 ตัว';return}
+P={name:norm($('#iName').value),cls:$('#iCls').value,room:norm($('#iRoom').value)||'-',no:norm($('#iNo').value),color:$('#colors').dataset.c,pin};
+if(SYNC_URL){const btn=e.submitter||$('#fLogin button.btn');btn.disabled=true;$('#loginMsg').textContent='กำลังโหลดประวัติ...';
+try{const r=await api({action:'login',id:uid(),pin,profile:{name:P.name,cls:P.cls,room:P.room,no:P.no}});btn.disabled=false;
+if(!r.ok){$('#loginMsg').textContent=r.error==='pin'?'PIN ไม่ถูกต้อง ถ้าลืม PIN ให้บอกครูรีเซ็ต':'เข้าระบบไม่สำเร็จ ลองใหม่อีกครั้ง';P=null;return}
+const loc=hist(),keys=new Set(r.attempts.map(a=>a.at+a.title));saveHist([...r.attempts,...loc.filter(a=>!keys.has(a.at+a.title))].sort((x,y)=>(x.ts||0)-(y.ts||0)))}
+catch(err){btn.disabled=false;$('#loginMsg').textContent='ออฟไลน์อยู่ เล่นต่อได้ ระบบจะส่งผลให้เมื่อออนไลน์'}}
+$('#loginMsg').textContent='';ls.set('onet_p',P);const all=ls.get('onet_players',[]);if(!all.find(x=>x.id===uid()))all.push({id:uid(),name:P.name,room:P.room,no:P.no});ls.set('onet_players',all);flush();map()};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>({map,weak,report,login,progress}[b.dataset.go])());
 
 /* map */
 const Y=()=>Object.keys(B.years).sort();
@@ -195,7 +211,7 @@ run.items.forEach((it,i)=>{const q=Q(it),a=(run.ans[i]||[]).slice().sort(),k=q.a
 const pct=Math.round(got/max*100),stars=pct>=85?3:pct>=70?2:pct>=50?1:0,d=new Date();
 const used=run.timed?run.sec-run.left:Math.round((Date.now()-run.t0)/1000);
 last={kind:run.kind,year:run.year,title:run.title,items:run.items,ans:run.ans,res,got:+got.toFixed(2),max,pct,stars,correct,n:run.items.length,top,used,timed:run.timed,day:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),at:d.toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})};
-const h=hist();h.push(last);saveHist(h);try{localStorage.removeItem('onet_run_'+uid())}catch(e){}run=null;result(last)}
+last.ts=Date.now();const h=hist();h.push(last);saveHist(h);if(SYNC_URL){const q=ls.get('onet_q_'+uid(),[]);q.push(last);ls.set('onet_q_'+uid(),q);flush()}try{localStorage.removeItem('onet_run_'+uid())}catch(e){}run=null;result(last)}
 
 const TN=k=>B.topics[k];
 function result(a){last=a;const st=a.stars;
@@ -221,6 +237,21 @@ $('#v-weak').innerHTML=`<h1 style="margin-bottom:14px">ค่าพลังภ�
 <div class="box" style="flex:1 1 300px;background:var(--p);color:#2A0016"><div style="font-weight:800;font-size:14px">บอสจุดอ่อน</div><h2 style="font-size:28px">${TN(bk)}</h2><p>ตอบถูก ${bo} จาก ${bn} ข้อ (${Math.round(bo/bn*100)}%)</p><button class="btn" id="wBoss" style="width:100%;min-height:58px">สู้บอส 10 ข้อ</button><p style="font-size:13px;margin:8px 0 0">โจทย์คละจากข้อสอบจริงทุกปีในหัวข้อนี้ ไม่จับเวลา เฉลยหลังส่ง</p></div></div>`;
 $('#wBoss').onclick=()=>{const pool=[];Y().forEach(y=>B.years[y].questions.forEach(q=>{if(q.topic===bk&&!q.void)pool.push({y,n:q.n})}));pool.sort(()=>Math.random()-.5);start({kind:'boss',title:'สู้บอส: '+TN(bk),items:pool.slice(0,10),timed:false,sec:0})};show('weak')}
 
+function progress(){const h=hist(),ys=h.filter(a=>a.kind==='year');
+if(!h.length){$('#v-progress').innerHTML=`<div class="box"><h2>ยังไม่มีประวัติ</h2><p class="muted">เล่นอย่างน้อย 1 ด่าน แล้วกลับมาดูพัฒนาการที่นี่</p><button class="btn" id="gMap">ไปที่แผนที่</button></div>`;$('#gMap').onclick=map;show('progress');return}
+const per={};ys.forEach(a=>(per[a.year]=per[a.year]||[]).push(a));
+const half=Math.ceil(h.length/2),A=topicAgg(h.slice(0,half)),Bt=topicAgg(h.slice(half));
+const dt=Object.keys(Bt).filter(k=>A[k]).map(k=>[k,Math.round(Bt[k][0]/Bt[k][1]*100-A[k][0]/A[k][1]*100)]).sort((x,y)=>y[1]-x[1]);
+const W=700,H=220,pad=34,n=h.length,px=i=>pad+(n<2?(W-2*pad)/2:i*(W-2*pad)/(n-1)),py=p=>H-pad-p/100*(H-2*pad);
+const pts=h.map((a,i)=>`${px(i).toFixed(1)},${py(a.pct).toFixed(1)}`).join(' ');
+const avgF=Math.round(h.slice(0,half).reduce((s,a)=>s+a.pct,0)/half),avgL=n>1?Math.round(h.slice(half).reduce((s,a)=>s+a.pct,0)/(n-half)):avgF;
+$('#v-progress').innerHTML=`<h1 style="margin-bottom:14px">พัฒนาการของฉัน</h1>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px"><div class="box"><div style="font-size:32px;font-weight:800">${n}</div><div class="muted">ครั้งที่เล่นทั้งหมด</div></div><div class="box"><div style="font-size:32px;font-weight:800">${avgF}% → ${avgL}%</div><div class="muted">คะแนนเฉลี่ยครึ่งแรก → ครึ่งหลัง</div></div><div class="box" style="background:${avgL>=avgF?'var(--g)':'var(--p)'};color:#0B0F22"><div style="font-size:32px;font-weight:800">${avgL-avgF>=0?'+':''}${avgL-avgF}</div><div>${avgL>=avgF?'พัฒนาขึ้น เก่งมาก!':'ลดลงนิดหน่อย สู้ต่อ!'}</div></div></div>
+<div class="box" style="margin-bottom:14px"><h2>คะแนนแต่ละครั้ง (%)</h2><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:8px" role="img" aria-label="กราฟคะแนนแต่ละครั้ง">${[0,50,70,85,100].map(v=>`<line x1="${pad}" x2="${W-pad}" y1="${py(v)}" y2="${py(v)}" stroke="#2A3266" stroke-dasharray="${v%50?'4 4':''}"/><text x="4" y="${py(v)+4}" fill="#AEB6E3" font-size="11">${v}</text>`).join('')}<polyline points="${pts}" fill="none" stroke="#FFCD1F" stroke-width="4" stroke-linejoin="round"/>${h.map((a,i)=>`<circle cx="${px(i)}" cy="${py(a.pct)}" r="7" fill="${a.kind==='year'?'#2BD46A':'#FF5FA2'}" stroke="#0B0F22" stroke-width="2"><title>${esc(a.title)} ${a.pct}%</title></circle>`).join('')}</svg><p class="muted" style="margin:4px 0 0">จุดเขียว = ด่านข้อสอบรายปี · จุดชมพู = สู้บอส · เส้นประ = เกณฑ์ 1 / 2 / 3 ดาว</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px"><div class="box" style="flex:1 1 380px"><h2>ครั้งแรก → ดีที่สุด (รายด่าน)</h2>${Object.keys(per).sort().map(y=>{const L=per[y],f=L[0].pct,b=Math.max(...L.map(a=>a.pct));return `<div style="display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:8px"><b>${y}</b><div class="bar" style="height:18px;position:relative"><i style="width:${b}%;background:var(--g)"></i><span style="position:absolute;top:-2px;bottom:-2px;left:${f}%;width:3px;background:#fff"></span></div><span style="text-align:right">${f}% → <b style="color:var(--g)">${b}%</b> <span class="muted">(${L.length} ครั้ง)</span></span></div>`}).join('')||'<p class="muted">ยังไม่ได้เล่นด่านรายปี</p>'}<p class="muted" style="margin:8px 0 0">ขีดขาว = ครั้งแรก · แถบเขียว = ดีที่สุด</p></div>
+<div class="box" style="flex:1 1 300px"><h2>หัวข้อที่เปลี่ยนไป</h2>${dt.length&&n>1?dt.slice(0,8).map(([k,d])=>`<div style="display:flex;justify-content:space-between;gap:10px;margin-top:8px"><span>${TN(k)}</span><b style="color:${d>=0?'var(--g)':'#FF8FC0'}">${d>=0?'+':''}${d}%</b></div>`).join(''):'<p class="muted">เล่นอีกสักครั้ง แล้วจะเห็นว่าหัวข้อไหนดีขึ้น</p>'}</div></div>
+<div class="box"><h2>ประวัติการเล่นทั้งหมด</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:15px"><tr style="text-align:left;color:#AEB6E3"><th style="padding:6px">วันที่</th><th>ชุด</th><th>คะแนน</th><th>ดาว</th><th>เวลา</th><th></th></tr>${h.map((a,i)=>[a,i]).reverse().map(([a,i])=>`<tr style="border-top:2px solid #0B0F22"><td style="padding:6px;white-space:nowrap">${esc(a.at)}</td><td>${esc(a.title)}</td><td style="white-space:nowrap">${a.got}/${a.max} (${a.pct}%)</td><td style="color:var(--y);white-space:nowrap">${'★'.repeat(a.stars)}${'☆'.repeat(3-a.stars)}</td><td>${fmt(a.used)}</td><td>${a.items?`<button class="btn k" style="min-height:36px;font-size:14px" data-h="${i}">ดูเฉลย</button>`:''}</td></tr>`).join('')}</table></div></div>`;
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>review(h[+b.dataset.h],'wrong'));show('progress')}
 function report(){const h=hist(),s=stats(),t=topicAgg(h);const ys=h.filter(a=>a.kind==='year');
 const txt=[`รายงานผล O-NET ภาษาไทย ป.6 (ระบบจำลองสอบ)`,`ชื่อ: ${P.name}  ชั้น ${P.cls}/${P.room}  เลขที่ ${P.no}`,`เล่นทั้งหมด ${h.length} ครั้ง · ดาว ${s.stars}/30 · เลเวล ${s.lv}`,'',`ผลรายชุด:`,...ys.map(a=>`- ปี ${a.year}: ${a.got}/${a.max} คะแนน (${a.pct}%) ถูก ${a.correct}/${a.n} ข้อ ${a.timed?'สอบจริง':'ฝึก'} ${fmt(a.used)} นาที · ${a.at}`),'',`ผลรายหัวข้อ:`,...Object.entries(t).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).map(([k,[o,n]])=>`- ${TN(k)}: ${o}/${n} (${Math.round(o/n*100)}%)`)].join('\n');
 $('#v-report').innerHTML=`<div class="box" style="background:#FBF8F0;color:#1B1F3B;max-width:900px;margin:0 auto"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:3px solid #0B0F22;padding-bottom:12px;margin-bottom:12px">${avatar(P.color,50)}<div style="flex:1"><h1 style="text-shadow:none;font-size:28px">รายงานผลรายบุคคล</h1><div style="font-size:18px"><b>${esc(P.name)}</b> · ชั้น ${esc(P.cls)}/${esc(P.room)} เลขที่ ${esc(P.no)}</div></div><button class="btn y" id="pCopy">คัดลอกรายงาน</button></div>
@@ -230,7 +261,7 @@ $('#v-report').innerHTML=`<div class="box" style="background:#FBF8F0;color:#1B1F
 <p style="font-size:14px;color:#5B6178;margin:10px 0 0">กด "คัดลอกรายงาน" แล้ววางส่งให้ครูทางไลน์หรืออีเมล</p></div>`;
 $('#pCopy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);ask('คัดลอกแล้ว','วางส่งให้ครูได้เลย',null)}catch(e){ask('คัดลอกไม่ได้','ลองกดค้างที่ข้อความรายงานแล้วคัดลอกเอง',null)}};show('report')}
 
-fetch('bank.json').then(r=>r.json()).then(d=>{B=d;P=ls.get('onet_p',null);const h=location.hash.slice(1);if(!P)login();else({weak,report}[h]||map)()}).catch(()=>{document.querySelector('.wrap').insertAdjacentHTML('afterbegin','<div class="box">โหลดข้อสอบไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง</div>')});
+fetch('bank.json').then(r=>r.json()).then(d=>{B=d;P=ls.get('onet_p',null);if(P&&!P.pin)P=null;const h=location.hash.slice(1);if(!P)login();else{flush();({weak,report,progress}[h]||map)()}}).catch(()=>{document.querySelector('.wrap').insertAdjacentHTML('afterbegin','<div class="box">โหลดข้อสอบไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง</div>')});
 }
 </script>
 </body></html>
